@@ -1,0 +1,130 @@
+.root {
+    -fx-background-color: #F5EFE6;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.header-espresso {
+    -fx-background-color: #3E2723;
+    -fx-padding: 14 24;
+}
+
+.titulo-marca {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF8F0;
+}
+
+.subtitulo-marca {
+    -fx-font-size: 13px;
+    -fx-text-fill: #D7CCC8;
+}
+
+.badge-resumen-turno {
+    -fx-background-color: #EFEBE9;
+    -fx-padding: 8 15;
+    -fx-background-radius: 20;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3E2723;
+    -fx-font-size: 13px;
+}
+
+.tarjeta {
+    -fx-background-color: #FFFDF9;
+    -fx-border-color: #E2D6C5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(62,39,35,0.08), 8, 0, 0, 3);
+}
+
+.titulo-seccion {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3E2723;
+}
+
+.titulo-monitor {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3E2723;
+}
+
+.campo-input {
+    -fx-background-color: #FAF6F0;
+    -fx-border-color: #D7CCC8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 7;
+}
+
+.label-bold {
+    -fx-text-fill: #3E2723;
+    -fx-font-weight: bold;
+}
+
+.btn-caramelo {
+    -fx-background-color: #C87D55;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9;
+    -fx-cursor: hand;
+}
+
+.btn-caramelo:hover {
+    -fx-background-color: #B36C45;
+}
+
+.btn-matcha {
+    -fx-background-color: #4A6B53;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+}
+
+.btn-matcha:hover {
+    -fx-background-color: #3C5844;
+}
+
+.btn-terracota {
+    -fx-background-color: #B84A39;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9 16;
+    -fx-cursor: hand;
+}
+
+.btn-terracota:hover {
+    -fx-background-color: #A33C2C;
+}
+
+.btn-espresso {
+    -fx-background-color: #3E2723;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9 16;
+    -fx-cursor: hand;
+}
+
+.btn-espresso:hover {
+    -fx-background-color: #2D1C19;
+}
+
+.btn-secundario-chico {
+    -fx-background-color: #EFEBE9;
+    -fx-text-fill: #3E2723;
+    -fx-font-size: 11px;
+    -fx-background-radius: 6;
+    -fx-padding: 5;
+    -fx-cursor: hand;
+}
+
+.scroll-transparente {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}

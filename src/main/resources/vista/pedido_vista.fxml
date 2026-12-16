@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controlador.PedidoController">
+
+     <!-- Barra superior -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="header-espresso">
+            <VBox spacing="2">
+                <Label text="☕ CAFÉ EXPRESS" styleClass="titulo-marca"/>
+                <Label text="Sistema de Punto de Venta y Cocina" styleClass="subtitulo-marca"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblResumenTurno" text="En cocina: 0  |  Caja turno: $0" styleClass="badge-resumen-turno"/>
+        </HBox>
+    </top>
+
+    <!-- Cuerpo principal -->
+    <center>
+        <HBox spacing="16">
+            <padding>
+                <Insets top="16" right="16" bottom="16" left="16"/>
+            </padding>
+
+            <!-- Formularios -->
+            <ScrollPane fitToWidth="true" minWidth="340" prefWidth="365" styleClass="scroll-transparente">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets top="2" right="8" bottom="6" left="2"/>
+                    </padding>
+
+
+                    <VBox spacing="8" styleClass="tarjeta">
+                        <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                        <Label text="👤 Ficha Cliente Frecuente" styleClass="titulo-seccion"/>
+                        <TextField fx:id="txtRutCliente" promptText="RUT (ej: 12345678-9)" styleClass="campo-input"/>
+                        <TextField fx:id="txtNombreCliente" promptText="Nombre completo" styleClass="campo-input"/>
+                        <TextField fx:id="txtTelefonoCliente" promptText="Teléfono" styleClass="campo-input"/>
+                        <Button fx:id="btnGuardarCliente" text="+ Guardar Cliente" onAction="#onRegistrarCliente" maxWidth="1.7976931348623157E308" styleClass="btn-caramelo"/>
+                    </VBox>
+
+
+                    <VBox spacing="8" styleClass="tarjeta">
+                        <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+                        <Label text="🧾 Nuevo Pedido en Caja" styleClass="titulo-seccion"/>
+                        <ComboBox fx:id="cmbClientes" promptText="Seleccionar cliente..." maxWidth="1.7976931348623157E308" styleClass="campo-input"/>
+                        <ComboBox fx:id="cmbTipoPedido" onAction="#onTipoPedidoChange" maxWidth="1.7976931348623157E308" styleClass="campo-input"/>
+                        <TextField fx:id="txtPrecioBase" promptText="Precio Base ($1.500 - $15.000)" styleClass="campo-input"/>
+
+                        <!-- Opciones de bebida -->
+                        <HBox fx:id="boxBebida" alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Vaso:" styleClass="label-bold"/>
+                            <ComboBox fx:id="cmbTamano" styleClass="campo-input"/>
+                            <Label text="Temp:" styleClass="label-bold"/>
+                            <ComboBox fx:id="cmbTemperatura" styleClass="campo-input"/>
+                        </HBox>
+
+                        <!-- Opciones de alimento -->
+                        <HBox fx:id="boxAlimento" alignment="CENTER_LEFT" spacing="8" visible="false" managed="false">
+                            <CheckBox fx:id="chkCalentar" text="Pasar por horno" styleClass="label-bold"/>
+                            <Label text="Cant:" styleClass="label-bold"/>
+                            <Spinner fx:id="spUnidades" prefWidth="70"/>
+                        </HBox>
+
+                        <Button text="+ Agregar producto a la orden" onAction="#onAgregarItemCarrito" maxWidth="1.7976931348623157E308" styleClass="btn-caramelo"/>
+
+                        <ListView fx:id="lvCarrito" prefHeight="95" styleClass="campo-input"/>
+                        <Button text="Quitar seleccionado" onAction="#onQuitarItemCarrito" maxWidth="1.7976931348623157E308" styleClass="btn-secundario-chico"/>
+
+                        <Button text="Enviar Orden a Cocina" onAction="#onEnviarOrdenCocina" maxWidth="1.7976931348623157E308" styleClass="btn-matcha"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Monitor de cocina -->
+            <VBox spacing="12" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="📋 Comandas Activas en Barra" styleClass="titulo-monitor"/>
+
+                <TableView fx:id="tablaPedidos" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" text="Ticket" prefWidth="110"/>
+                        <TableColumn fx:id="colCliente" text="Cliente" prefWidth="130"/>
+                        <TableColumn fx:id="colFecha" text="Fecha/Hora" prefWidth="120"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                        <TableColumn fx:id="colDetalle" text="Detalle de Preparación" prefWidth="200"/>
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                        <TableColumn fx:id="colTotal" text="Total ($)" prefWidth="90"/>
+                    </columns>
+                </TableView>
+
+                <HBox alignment="CENTER_RIGHT" spacing="12">
+                    <Button text="⏭ Avanzar Estado" onAction="#onAvanzarEstado" styleClass="btn-espresso"/>
+                    <Button text="🗑 Cancelar Ticket" onAction="#onEliminarPedido" styleClass="btn-terracota"/>
+                </HBox>
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>
